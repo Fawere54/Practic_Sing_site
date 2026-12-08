@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import select %}
+{% block content %}
+<h2>{{ subject_title }}</h2>
+<form method="post" action="{{ url_for('test.finish') }}">
+{% for q in questions %}
+<div class="q">
+  <h4>{{ loop.index }}. Задание {{ loop.index }}</h4>
+  <div class="hint">{{ hints[q.kind] }}</div>
+
+  {% if q.kind == 1 %}
+    <p>{{ q.text }}</p>
+    {% for o in q.options %}<label><input type="radio" name="q{{ q.i }}" value="{{ o }}"> {{ o }}</label><br>{% endfor %}
+
+  {% elif q.kind == 2 %}
+    <p>{{ q.text }}</p>
+    {% for o in q.options %}<label><input type="checkbox" name="q{{ q.i }}" value="{{ o }}"> {{ o }}</label><br>{% endfor %}
+
+  {% elif q.kind == 'tf' %}
+    <p>{{ q.intro }}</p>
+    {% for st in q.statements %}<p>{{ loop.index }}. {{ st }} {{ select('q%d_%d' % (q.i, loop.index0), q.options) }}</p>{% endfor %}
+
+  {% elif q.kind == 3 %}
+    {% if q.parts|length == 2 %}
+      <p>{{ q.parts[0] }}{{ select('q%d' % q.i, q.options) }}{{ q.parts[1] }}</p>
+    {% else %}
+      <p>{{ q.text }}</p><p>{{ select('q%d' % q.i, q.options) }}</p>
+    {% endif %}
+
+  {% elif q.kind == 4 %}
+    <p>{{ q.text }}</p>
+    <input type="text" name="q{{ q.i }}" autocomplete="off">
+
+  {% elif q.kind == 5 %}
+    <p>{% for p in q.parts %}{{ p }}{% if not loop.last %}{{ select('q%d_%d' % (q.i, loop.index0), q.options) }}{% endif %}{% endfor %}</p>
+
+  {% else %}
+    <p>{{ q.text }}</p>
+    {% for j in range(q.n) %}<p>{{ j + 1 }}. {{ select('q%d_%d' % (q.i, j), q.options) }}</p>{% endfor %}
+  {% endif %}
+</div>
+{% endfor %}
+<button class="big">Сдать тест</button>
+{% if not email %}<p>Вы не вошли — результат не будет сохранён.</p>{% endif %}
+</form>
+{% endblock %}

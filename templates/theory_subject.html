@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><a href="{{ url_for('theory.index') }}">← Все предметы</a></p>
+<h2>{{ theory.title }}</h2>
+
+{% if theory.sections %}
+<div class="q">
+  <h4>Содержание</h4>
+  <ol class="toc">
+  {% for s in theory.sections %}
+    <li><a href="#{{ s.id }}">{{ s.title }}</a></li>
+  {% endfor %}
+  </ol>
+</div>
+
+{% for s in theory.sections %}
+<div class="q theory-section" id="{{ s.id }}">
+  <h3>{{ s.title }}</h3>
+  {% for b in s.blocks %}
+    {% if b.type == 'h3' %}
+      <h4 class="sub">{{ b.text }}</h4>
+    {% elif b.type == 'ul' %}
+      <ul>{% for item in b['items'] %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% else %}
+      <p>{{ b.text }}</p>
+    {% endif %}
+  {% endfor %}
+  <p class="to-top"><a href="#top">↑ К содержанию</a></p>
+</div>
+{% endfor %}
+
+{% else %}
+<p class="err">В файле не удалось найти разделы.</p>
+{% endif %}
+
+<p><a href="{{ url_for('home.index') }}">К тестам по предмету «{{ subject_title }}»</a></p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Теория</h2>
+<p class="muted">Выберите предмет:</p>
+<ul class="theory-list">
+{% for s in subjects %}
+  <li>
+    {% if s.available %}
+      <a href="{{ url_for('theory.subject', key=s.key) }}">{{ s.title }}</a>
+    {% else %}
+      {{ s.title }} <span class="muted">— файл теории не найден</span>
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

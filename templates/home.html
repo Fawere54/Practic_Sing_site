@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if not email %}
+<p><a href="{{ url_for('auth.page') }}"><button type="button">Регистрация / Вход</button></a></p>
+<hr>
+{% endif %}
+
+<h3>Выберите предмет</h3>
+{% for s in subjects %}
+<div class="q">
+  <h4>{{ s.title }}</h4>
+  {% if s.available %}
+    <form method="post" action="{{ url_for('test.start') }}">
+      <input type="hidden" name="subject" value="{{ s.key }}">
+      <button class="big">Пройти тест</button>
+    </form>
+    <p>{{ s.title }}, {{ s.count }} вопросов.</p>
+    {% if email %}
+      <b>Последние результаты</b>
+      {% if s.results %}
+        <ul>{% for r in s.results %}<li>Тест №{{ r.num }} — {{ r.score }} из {{ r.max }}</li>{% endfor %}</ul>
+      {% else %}
+        <p>Пока нет результатов.</p>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <p class="bad">База вопросов не найдена — положите файл в папку db/.</p>
+  {% endif %}
+</div>
+{% endfor %}
+
+{% if not email %}
+<p>Зарегистрируйтесь или войдите, чтобы результаты сохранялись.</p>
+{% endif %}
+{% endblock %}

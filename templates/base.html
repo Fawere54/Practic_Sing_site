@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-тесты</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</head>
+<body id="top">
+<div class="topbar">
+  <a class="brand" href="{{ url_for('home.index') }}">Онлайн-тесты</a>
+  <a class="nav" href="{{ url_for('home.index') }}">Тесты</a>
+  <a class="nav" href="{{ url_for('theory.index') }}">Теория</a>
+  <span class="spacer"></span>
+  {% if email %}
+    <span class="user">{{ email }}</span>
+    <form class="inline" method="post" action="{{ url_for('auth.logout') }}"><button>Выйти</button></form>
+  {% endif %}
+  <button type="button" id="theme-toggle">Тёмная тема</button>
+</div>
+{% for m in get_flashed_messages() %}<p class="err">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</body>
+</html>

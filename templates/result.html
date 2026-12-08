@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ subject_title }}: {{ score }} из {{ max_score }}</h2>
+{% if saved %}
+  <p class="ok">Результат сохранён (тест №{{ saved }}).</p>
+{% else %}
+  <p>Результат не сохранён (вы не вошли в аккаунт).</p>
+{% endif %}
+
+{% for r in review %}
+<div class="q">
+  <p style="white-space: pre-line"><b>{{ loop.index }}.</b> {{ r.text }} —
+    {% if r.share == 1 %}<span class="ok">верно</span>
+    {% elif r.share > 0 %}<span style="color:#e0a030">частично</span>
+    {% else %}<span class="bad">неверно</span>{% endif %}
+    ({{ r.points }} из {{ max_task }})</p>
+  <p>Ваш ответ: {{ r.user }}</p>
+  {% if r.share != 1 %}<p>Правильный ответ: {{ r.right }}</p>{% endif %}
+</div>
+{% endfor %}
+<p><a href="{{ url_for('home.index') }}">На главную</a></p>
+{% endblock %}

@@ -1,0 +1,4 @@
+{# Выпадающий список с пустым пунктом «—» #}
+{% macro select(name, options) -%}
+<select name="{{ name }}"><option value="">—</option>{% for o in options %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select>
+{%- endmacro %}

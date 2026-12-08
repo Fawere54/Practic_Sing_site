@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><a href="{{ url_for('home.index') }}">← На главную</a></p>
+<div class="auth-box">
+  <div>
+    {% if mode == 'login' %}
+    <h3>Вход</h3>
+    <form method="post" action="{{ url_for('auth.login') }}" autocomplete="off">
+      <p><input type="email" name="email" placeholder="Почта" value="" autocomplete="off" required></p>
+      <p><input type="password" name="password" placeholder="Пароль" value="" autocomplete="new-password" required></p>
+      <button>Войти</button>
+    </form>
+    <p>Нет аккаунта? <a href="{{ url_for('auth.page', mode='register') }}">Зарегистрироваться</a></p>
+    {% else %}
+    <h3>Регистрация</h3>
+    <form method="post" action="{{ url_for('auth.register') }}" autocomplete="off">
+      <p><input type="email" name="email" placeholder="Почта (name@example.com)" value="" autocomplete="off"
+                pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}" required></p>
+      <p><input type="password" name="password" placeholder="Пароль (от 4 символов)" value="" minlength="4" autocomplete="new-password" required></p>
+      <button>Зарегистрироваться</button>
+    </form>
+    <p>Уже есть аккаунт? <a href="{{ url_for('auth.page', mode='login') }}">Войти</a></p>
+    {% endif %}
+  </div>
+</div>
+<script>
+  // убрать значения, подставленные браузером (в т.ч. при возврате на страницу)
+  function clearAuth() {
+    document.querySelectorAll('.auth-box input').forEach(function (i) { i.value = ''; });
+  }
+  window.addEventListener('pageshow', clearAuth);
+  setTimeout(clearAuth, 100);
+</script>
+{% endblock %}
