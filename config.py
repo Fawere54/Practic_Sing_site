@@ -16,16 +16,16 @@ RECENT_LIMIT = 5                                         # сколько пос
 # theory - возможные имена файла теории (ищется в theory/, в папке проекта и в uploads).
 # Чтобы у предмета был свой порядок вопросов, добавьте ключ 'pattern': '...'.
 SUBJECTS = {
-    'biology':   {'title': 'Биология',        'files': ('biology_questions.db', 'biology.db'),
-                  'theory': ('teoriya_biologiya.txt',)},
-    'chemistry': {'title': 'Химия',           'files': ('chemistry_questions.db', 'chemistry.db'),
-                  'theory': ('teoriya_himiya.txt',)},
-    'geography': {'title': 'География',       'files': ('geography.db', 'geography_questions.db'),
-                  'theory': ('teoriya_geografiya.txt',)},
-    'physics':   {'title': 'Физика',          'files': ('physics.db', 'physics_questions.db'),
-                  'theory': ('teoriya_fizika.txt',)},
-    'russian':   {'title': 'Русский язык',    'files': ('russian.db', 'russian_questions.db'),
-                  'theory': ('teoriya_russkiy_yazyk.txt',)},
+    'biology':   {'title': 'Биология',        'files': ('db/biology_questions.db', 'db/biology.db'),
+                  'theory': ('theory/teoriya_biologiya.txt',)},
+    'chemistry': {'title': 'Химия',           'files': ('db/chemistry_questions.db', 'db/chemistry.db'),
+                  'theory': ('theory/teoriya_himiya.txt',)},
+    'geography': {'title': 'География',       'files': ('db/geography.db', 'db/geography_questions.db'),
+                  'theory': ('theory/teoriya_geografiya.txt',)},
+    'physics':   {'title': 'Физика',          'files': ('db/physics.db', 'db/physics_questions.db'),
+                  'theory': ('theory/teoriya_fizika.txt',)},
+    'russian':   {'title': 'Русский язык',    'files': ('db/russian.db', 'db/russian_questions.db'),
+                  'theory': ('theory/teoriya_russkiy_yazyk.txt',)},
 }
 
 
